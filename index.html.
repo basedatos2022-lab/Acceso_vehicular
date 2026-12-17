@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceso Vehicular</title>
+<style>
+body{font-family:Arial;background:#eef2f7;margin:0;padding:18px}
+h1{text-align:center;color:#17365d}
+.card{background:white;padding:18px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 8px #ccc}
+input,button{width:100%;padding:13px;margin:7px 0;box-sizing:border-box;border-radius:8px;font-size:16px}
+input{border:1px solid #ccc}
+button{background:#17365d;color:white;border:0;font-weight:bold}
+.item{background:#f2f5f9;padding:12px;margin:10px 0;border-radius:8px}
+small{color:#555}
+</style>
+</head>
+<body>
+<h1>🚘 ACCESO VEHICULAR</h1>
+
+<div class="card">
+<h3>Registrar propietario y vehículo</h3>
+<input id="propietario" placeholder="Nombre del propietario">
+<input id="apartamento" placeholder="Apartamento">
+<input id="telefono" placeholder="Teléfono">
+<input id="placa" placeholder="Placa del vehículo">
+<input id="vehiculo" placeholder="Marca y modelo">
+<button onclick="guardar()">GUARDAR REGISTRO</button>
+</div>
+
+<div class="card">
+<h3>Buscar registros</h3>
+<input id="buscar" placeholder="Buscar por nombre, apartamento o placa" oninput="mostrar()">
+<div id="lista"></div>
+</div>
+
+<script>
+let registros=JSON.parse(localStorage.getItem("vehiculos")||"[]");
+
+function guardar(){
+let p=document.getElementById("propietario").value.trim();
+let a=document.getElementById("apartamento").value.trim();
+let t=document.getElementById("telefono").value.trim();
+let placa=document.getElementById("placa").value.trim().toUpperCase();
+let v=document.getElementById("vehiculo").value.trim();
+
+if(!p||!a||!t||!placa){
+alert("Completa los datos obligatorios");
+return;
+}
+registros.push({p,a,t,placa,v});
+localStorage.setItem("vehiculos",JSON.stringify(registros));
+document.querySelectorAll(".card input").forEach(x=>x.value="");
+mostrar();
+alert("Registro guardado");
+}
+
+function mostrar(){
+let q=document.getElementById("buscar").value.toLowerCase();
+let lista=document.getElementById("lista");
+lista.innerHTML="";
+registros.filter(r=>(r.p+" "+r.a+" "+r.placa).toLowerCase().includes(q)).forEach(r=>{
+lista.innerHTML+=`<div class="item"><b>${r.placa}</b><br>${r.p}<br>Apartamento: ${r.a}<br>Teléfono: ${r.t}<br>${r.v}</div>`;
+});
+}
+mostrar();
+</script>
+</body>
+</html>
